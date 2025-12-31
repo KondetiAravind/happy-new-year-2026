@@ -1,0 +1,186 @@
+.hero {
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at top, #0b0b0b, #000);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 🌸 Falling flowers */
+.flower {
+  position: absolute;
+  top: -40px;
+  font-size: 22px;
+  opacity: 0.85;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 🎂 Cake Container */
+.cake-container {
+  position: relative;
+  width: 300px;
+  height: 260px;
+  margin-bottom: 35px;
+}
+
+/* Cake base style */
+.cake-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 4px 0 rgba(255,255,255,0.3),
+    0 14px 30px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+
+/* 🍰 Bottom layer */
+.cake-layer.bottom {
+  width: 300px;
+  height: 90px;
+  bottom: 0;
+  background: linear-gradient(to bottom, #ffb703, #fb8500);
+}
+
+/* 🍰 Middle layer */
+.cake-layer.middle {
+  width: 230px;
+  height: 80px;
+  bottom: 85px; /* touches bottom */
+  background: linear-gradient(to bottom, #ffafcc, #ff70a6);
+}
+
+/* 🍰 Top layer */
+.cake-layer.top {
+  width: 160px;
+  height: 70px;
+  bottom: 160px; /* touches middle */
+  background: linear-gradient(to bottom, #bde0fe, #a2d2ff);
+}
+
+/* 🍦 Cream top */
+.cake-layer::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -5%;
+  width: 110%;
+  height: 30px;
+  background: #fff5ec;
+  border-radius: 50%;
+  box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* 🍫 Cream drips */
+.cake-layer::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background:
+    radial-gradient(circle at 20% 0%, #fff5ec 18px, transparent 19px),
+    radial-gradient(circle at 50% 0%, #fff5ec 22px, transparent 23px),
+    radial-gradient(circle at 80% 0%, #fff5ec 16px, transparent 17px);
+}
+
+/* ✨ TEXT */
+.text {
+  text-align: center;
+  color: #ffd369;
+}
+
+/* 🔥 MAIN TITLE */
+.text h1 {
+  font-size: 3.2rem;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 12px #ffcc00,
+    0 0 30px #ff9500,
+    0 0 60px #ff6f00;
+  animation: glowPulse 2.2s ease-in-out infinite;
+}
+
+/* Supporting line */
+.text p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #ffecd1;
+}
+
+/* Wish message */
+.text span {
+  display: block;
+  margin-top: 14px;
+  font-size: 1rem;
+  color: #ffffffcc;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+body.celebrate .text span {
+  opacity: 1;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.cake-name {
+  position: absolute;
+  top: 22px;
+  width: 100%;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #6a040f;
+  font-family: 'Pacifico', cursive;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.4);
+}
+
+/* 🎆 Fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 0 10px #ffcc00,
+    0 0 20px #ff8800,
+    0 0 40px #ff4500,
+    0 0 60px #ff0000;
+  animation: explode 1.4s ease-out infinite;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(2.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.8);
+    opacity: 0;
+  }
+}
